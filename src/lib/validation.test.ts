@@ -4,7 +4,7 @@ import { validateDraft, type AppointmentDraft } from './validation';
 const draft: AppointmentDraft = {
   clientId: 'c1', serviceId: 's1', date: '2026-12-02', time: '10:00', durationMin: '60',
   priceEuros: '45', discountType: 'none', discountInput: '', status: 'planned',
-  paymentStatus: 'unpaid', paymentMethod: null, paidEuros: '', notes: '  hi  ',
+  paymentStatus: 'unpaid', paymentMethod: null, paidEuros: '', notes: '  hi  ', procedureNotes: '',
 };
 
 describe('validateDraft', () => {

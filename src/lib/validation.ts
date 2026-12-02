@@ -15,6 +15,7 @@ export interface AppointmentDraft {
   paymentMethod: PaymentMethod | null;
   paidEuros: string;
   notes: string;
+  procedureNotes: string;
 }
 
 export type DraftField =
@@ -75,6 +76,7 @@ export interface ValidAppointmentValues extends Totals {
   paymentMethod: PaymentMethod | null;
   paidCents: number;
   notes: string;
+  procedureNotes: string;
 }
 
 export function validateDraft(d: AppointmentDraft): {
@@ -137,6 +139,7 @@ export function validateDraft(d: AppointmentDraft): {
       paymentMethod: d.paymentStatus === 'unpaid' ? null : d.paymentMethod,
       paidCents,
       notes: d.notes.trim(),
+      procedureNotes: d.procedureNotes.trim(),
     },
   };
 }

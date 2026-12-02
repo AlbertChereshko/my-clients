@@ -3,7 +3,7 @@ import { endOf, parseLocal } from './dates';
 
 /**
  * Returns active appointments that overlap the candidate time range.
- * Cancelled and deleted appointments never count as conflicts.
+ * Cancelled, no-show and deleted appointments never count as conflicts.
  * Used as a warning only, the user can still save.
  */
 export function findConflicts(
@@ -15,9 +15,14 @@ export function findConflicts(
 
   return appointments.filter((other) => {
     if (other.id === candidate.excludeId) return false;
-    if (other.status === 'cancelled' || other.deletedAt) return false;
+    if (!isBlocking(other)) return false;
     const bStart = parseLocal(other.start).getTime();
     const bEnd = endOf(other.start, other.durationMin).getTime();
     return aStart < bEnd && bStart < aEnd;
   });
+}
+
+/** An appointment blocks time unless it was cancelled, missed or deleted. */
+export function isBlocking(a: Appointment): boolean {
+  return !a.deletedAt && a.status !== 'cancelled' && a.status !== 'no_show';
 }

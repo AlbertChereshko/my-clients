@@ -14,7 +14,9 @@ export type ClientFilter = 'all' | 'recent' | 'frequent' | 'inactive';
 export interface ClientStats {
   visits: number; // completed appointments
   visitsInWindow: number; // completed within frequentWindowDays
+  noShows: number; // missed appointments, shown as a reliability signal
   lastVisit: Date | null; // latest COMPLETED appointment that has already started
+  lastServiceId: string | null; // service of the latest completed visit
   totalSpentCents: number; // sum of final price of completed appointments
 }
 
@@ -29,19 +31,22 @@ export function computeClientStats(
   const completed = mine.filter((a) => a.status === 'completed');
   const windowStart = now.getTime() - FILTER_RULES.frequentWindowDays * DAY_MS;
 
+  let last: Appointment | null = null;
   let lastVisit: Date | null = null;
-  for (const a of mine) {
-    if (a.status !== 'completed') continue; // planned past visits are not counted until closed
+  for (const a of completed) {
     const started = parseLocal(a.start);
     if (started.getTime() <= now.getTime() && (!lastVisit || started > lastVisit)) {
       lastVisit = started;
+      last = a;
     }
   }
 
   return {
     visits: completed.length,
     visitsInWindow: completed.filter((a) => parseLocal(a.start).getTime() >= windowStart).length,
+    noShows: mine.filter((a) => a.status === 'no_show').length,
     lastVisit,
+    lastServiceId: last?.serviceId ?? null,
     totalSpentCents: completed.reduce((sum, a) => sum + a.finalCents, 0),
   };
 }

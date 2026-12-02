@@ -56,12 +56,15 @@
     "emptyTitle": "Nothing planned today",
     "emptyText": "Enjoy the free time, or add an appointment.",
     "theme": "Switch colour theme",
-    "newAppointment": "New Appointment"
+    "newAppointment": "New Appointment",
+    "pastOpen": "{count} past appointments are still marked as planned. Mark them as completed or no-show.",
+    "services": "Services"
   },
   "status": {
     "planned": "Planned",
     "completed": "Completed",
-    "cancelled": "Cancelled"
+    "cancelled": "Cancelled",
+    "no_show": "No-show"
   },
   "payment": {
     "unpaid": "Unpaid",
@@ -105,7 +108,13 @@
     "deleteTitle": "Delete this appointment?",
     "deleteMessage": "It will be removed from the calendar and today's list. Money history is kept.",
     "notFound": "Appointment not found",
-    "pickClientFirst": "Choose a client"
+    "pickClientFirst": "Choose a client",
+    "freeTimes": "Free times",
+    "noSlots": "No free time for this length on this day",
+    "otherTime": "Any other time: type it here",
+    "procedure": "Procedure notes",
+    "procedureHint": "Colours, formulas, products. Only you see this.",
+    "remind": "Send WhatsApp reminder"
   },
   "client": {
     "title": "Clients",
@@ -143,7 +152,9 @@
     "addNew": "New client",
     "resultsCount": "{count} clients",
     "consentMissing": "No consent recorded",
-    "deleteButton": "Delete client"
+    "deleteButton": "Delete client",
+    "repeat": "Book again",
+    "noShows": "No-shows"
   },
   "finance": {
     "comingTitle": "Finance is next",
@@ -169,5 +180,33 @@
     "loadFailed": "Could not load data. Check your connection and try again.",
     "saveFailed": "Could not save. Please try again.",
     "deleteFailed": "Could not delete. Please try again."
+  },
+  "quick": {
+    "complete": "Complete",
+    "paid": "Paid",
+    "noShow": "No-show",
+    "done": {
+      "complete": "Marked as completed",
+      "paid": "Marked as paid",
+      "no_show": "Marked as no-show"
+    }
+  },
+  "reminder": {
+    "text": "Hi {name}! Reminder: your {service} is on {date} at {time}. See you soon!"
+  },
+  "services": {
+    "title": "Services",
+    "newTitle": "New service",
+    "editTitle": "Edit service",
+    "name": "Service name",
+    "price": "Price",
+    "duration": "Duration",
+    "active": "Offered for booking",
+    "hidden": "Hidden",
+    "hint": "Hidden services stay in your history but are not offered for new bookings.",
+    "emptyTitle": "No services yet",
+    "emptyText": "Add the services you offer to speed up booking.",
+    "add": "Add service",
+    "saved": "Service saved"
   }
 }

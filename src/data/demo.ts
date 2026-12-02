@@ -39,6 +39,13 @@ function client(
 // [dayOffset, time, clientIndex, serviceIndex, status, paymentStatus, method, discountType, discountInput]
 type Row = [number, string, number, number, AppointmentStatus, PaymentStatus, PaymentMethod | null, DiscountType, number];
 
+// Sample procedure notes for a few visits (colour, formula, products).
+const PROCEDURE_NOTES: Record<number, string> = {
+  0: 'Gel, shade 12 nude, base + 2 coats',
+  1: 'Lash set C 0.10, 2D, 120 min',
+  15: 'Classic manicure, cuticle care, clear base',
+};
+
 const rows: Row[] = [
   // Today
   [0, '09:00', 0, 1, 'completed', 'paid', 'card', 'none', 0],
@@ -67,6 +74,8 @@ const rows: Row[] = [
   [3, '11:00', 0, 3, 'planned', 'unpaid', null, 'eur', 500],
   [5, '15:30', 1, 1, 'planned', 'unpaid', null, 'none', 0],
   [7, '09:30', 5, 0, 'planned', 'unpaid', null, 'none', 0],
+  // Missed visit: not revenue, not a conflict, counted as no-show
+  [-3, '15:00', 1, 4, 'no_show', 'unpaid', null, 'none', 0],
 ];
 
 export interface DemoData {
@@ -105,6 +114,7 @@ export function createDemoData(now: Date = new Date()): DemoData {
       paymentMethod: paymentStatus === 'unpaid' ? null : method,
       paidCents,
       notes: '',
+      procedureNotes: PROCEDURE_NOTES[i] ?? '',
       deletedAt: null,
     };
   });

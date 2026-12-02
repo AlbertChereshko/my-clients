@@ -8,6 +8,8 @@ import ClientsView from './views/ClientsView.vue';
 import ClientProfileView from './views/ClientProfileView.vue';
 import ClientFormView from './views/ClientFormView.vue';
 import PlaceholderView from './views/PlaceholderView.vue';
+import ServicesView from './views/ServicesView.vue';
+import ServiceFormView from './views/ServiceFormView.vue';
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -21,6 +23,9 @@ export const router = createRouter({
     { path: '/clients/new', name: 'client-new', component: ClientFormView },
     { path: '/clients/:id', name: 'client-profile', component: ClientProfileView, props: true },
     { path: '/clients/:id/edit', name: 'client-edit', component: ClientFormView, props: true },
+    { path: '/services', name: 'services', component: ServicesView },
+    { path: '/services/new', name: 'service-new', component: ServiceFormView },
+    { path: '/services/:id/edit', name: 'service-edit', component: ServiceFormView, props: true },
     { path: '/finance', name: 'finance', component: PlaceholderView, props: { kind: 'finance' } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

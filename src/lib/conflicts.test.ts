@@ -5,7 +5,7 @@ import type { Appointment } from './types';
 const base: Appointment = {
   id: 'a1', clientId: 'c1', serviceId: 's1', start: '2026-12-02T10:00', durationMin: 60,
   priceCents: 4000, discountType: 'none', discountValue: 0, discountCents: 0, finalCents: 4000,
-  status: 'planned', paymentStatus: 'unpaid', paymentMethod: null, paidCents: 0, notes: '', deletedAt: null,
+  status: 'planned', paymentStatus: 'unpaid', paymentMethod: null, paidCents: 0, notes: '', procedureNotes: '', deletedAt: null,
 };
 
 describe('findConflicts', () => {

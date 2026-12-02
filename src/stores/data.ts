@@ -50,6 +50,12 @@ export async function deleteClient(id: string): Promise<void> {
   if (c) c.deletedAt = new Date().toISOString();
 }
 
+export async function saveService(service: Service): Promise<Service> {
+  const saved = await repository.saveService(service);
+  upsertLocal(data.services, saved);
+  return saved;
+}
+
 export async function saveAppointment(appointment: Appointment): Promise<Appointment> {
   const saved = await repository.saveAppointment(appointment);
   upsertLocal(data.appointments, saved);

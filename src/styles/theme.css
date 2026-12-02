@@ -68,3 +68,16 @@
   --paid-bg: #163331;
   --paid-dot: #3fb5ad;
 }
+
+/* No-show status: a muted red, distinct from cancelled grey */
+:root,
+[data-theme='rose'] {
+  --noshow-text: #8a1c1c;
+  --noshow-bg: #f9e1e1;
+  --noshow-dot: #c0392b;
+}
+[data-theme='noir'] {
+  --noshow-text: #ffb4b4;
+  --noshow-bg: #3a1a1a;
+  --noshow-dot: #e5534b;
+}

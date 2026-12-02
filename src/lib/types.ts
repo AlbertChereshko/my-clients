@@ -1,7 +1,7 @@
 // Money is always stored in integer cents (EUR). Dates are local strings:
 // "YYYY-MM-DDTHH:mm" (Europe/Zagreb for this user), no timezone offset.
 
-export type AppointmentStatus = 'planned' | 'completed' | 'cancelled';
+export type AppointmentStatus = 'planned' | 'completed' | 'cancelled' | 'no_show';
 export type PaymentStatus = 'unpaid' | 'partial' | 'paid';
 export type PaymentMethod = 'cash' | 'card' | 'bank_transfer' | 'other';
 export type DiscountType = 'none' | 'percent' | 'eur';
@@ -25,7 +25,7 @@ export interface Service {
   name: string;
   priceCents: number; // default price, copied into each appointment
   durationMin: number;
-  active: boolean;
+  active: boolean; // hidden services stay in history but are not offered for new bookings
 }
 
 export interface Appointment {
@@ -46,5 +46,6 @@ export interface Appointment {
   paymentMethod: PaymentMethod | null;
   paidCents: number;
   notes: string;
+  procedureNotes: string; // what was done: colour, formula, products
   deletedAt: string | null;
 }

@@ -11,6 +11,7 @@ export interface AppRepository {
   deleteClient(id: string): Promise<void>; // soft delete
 
   listServices(): Promise<Service[]>;
+  saveService(service: Service): Promise<Service>;
 
   listAppointments(): Promise<Appointment[]>;
   saveAppointment(appointment: Appointment): Promise<Appointment>;

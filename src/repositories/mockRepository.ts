@@ -38,6 +38,11 @@ export class MockRepository implements AppRepository {
     return this.wait(this.services);
   }
 
+  async saveService(service: Service) {
+    this.services = upsert(this.services, service);
+    return this.wait(service);
+  }
+
   async listAppointments() {
     return this.wait(this.appointments);
   }

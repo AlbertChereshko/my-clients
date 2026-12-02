@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { data, deleteClient, loadAll } from '../stores/data';
+import { data, deleteClient, loadAll, saveAppointment } from '../stores/data';
 import { showToast } from '../stores/toast';
 import { computeClientStats } from '../lib/clientStats';
+import { applyQuickAction, type QuickAction } from '../lib/quickActions';
+import { suggestNextVisitKey } from '../lib/reminder';
+import type { Appointment } from '../lib/types';
 import { formatEUR } from '../lib/money';
 import { intlLocale, t } from '../i18n';
 import AppointmentCard from '../components/AppointmentCard.vue';
@@ -24,6 +27,17 @@ const history = computed(() =>
     .sort((a, b) => b.start.localeCompare(a.start)),
 );
 
+// "Book again": suggested date and the service of the last completed visit.
+const repeatQuery = computed(() => {
+  const s = stats.value;
+  if (!s || !s.lastVisit || !s.lastServiceId) return null;
+  return {
+    clientId: props.id,
+    serviceId: s.lastServiceId,
+    date: suggestNextVisitKey(s.lastVisit, now),
+  };
+});
+
 const fmtDate = (d: Date) => new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
 const lastVisitText = computed(() => (stats.value?.lastVisit ? fmtDate(stats.value.lastVisit) : t('client.never')));
 const initials = computed(() => (client.value?.name ?? '').split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase());
@@ -43,6 +57,21 @@ const consentText = computed(() =>
 const confirmOpen = ref(false);
 const clientNameOf = (id: string) => data.clients.find((c) => c.id === id)?.name ?? '—';
 const serviceNameOf = (id: string) => data.services.find((s) => s.id === id)?.name ?? '—';
+
+const QUICK_DONE: Record<QuickAction, string> = {
+  complete: 'quick.done.complete',
+  paid: 'quick.done.paid',
+  no_show: 'quick.done.no_show',
+};
+
+async function onQuick(a: Appointment, action: QuickAction) {
+  try {
+    await saveAppointment(applyQuickAction(a, action));
+    showToast(t(QUICK_DONE[action]));
+  } catch {
+    showToast(t('errors.saveFailed'), 'error');
+  }
+}
 
 function goBack() {
   if (window.history.state?.back) router.back();
@@ -104,10 +133,24 @@ onMounted(() => loadAll());
       </div>
     </section>
 
-    <RouterLink class="btn btn--primary btn--block" :to="{ name: 'appointment-new', query: { clientId: client.id } }">
-      <Icon name="plus" :size="20" />
-      {{ t('client.newAppointment') }}
-    </RouterLink>
+    <p v-if="stats.noShows > 0" class="summary-line">
+      <span>{{ t('client.noShows') }}: {{ stats.noShows }}</span>
+    </p>
+
+    <div class="stack">
+      <RouterLink
+        v-if="repeatQuery"
+        class="btn btn--primary btn--block"
+        :to="{ name: 'appointment-new', query: repeatQuery }"
+      >
+        <Icon name="calendar" :size="20" />
+        {{ t('client.repeat') }}
+      </RouterLink>
+      <RouterLink class="btn btn--ghost btn--block" :to="{ name: 'appointment-new', query: { clientId: client.id } }">
+        <Icon name="plus" :size="20" />
+        {{ t('client.newAppointment') }}
+      </RouterLink>
+    </div>
 
     <section class="card" style="margin-top: 16px">
       <ul class="detail-list">
@@ -146,6 +189,8 @@ onMounted(() => loadAll());
       :appointment="a"
       :client-name="clientNameOf(a.clientId)"
       :service-name="serviceNameOf(a.serviceId)"
+      :detail="a.procedureNotes"
+      @action="(type) => onQuick(a, type)"
     />
 
     <button type="button" class="btn btn--ghost btn--block" style="margin-top: 16px" @click="confirmOpen = true">

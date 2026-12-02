@@ -12,7 +12,7 @@ function appt(id: string, start: string, status: Appointment['status'], finalCen
   return {
     id, clientId: 'c1', serviceId: 's1', start, durationMin: 60, priceCents: finalCents, discountType: 'none',
     discountValue: 0, discountCents: 0, finalCents, status, paymentStatus: 'paid', paymentMethod: 'cash',
-    paidCents: finalCents, notes: '', deletedAt: null,
+    paidCents: finalCents, notes: '', procedureNotes: '', deletedAt: null,
   };
 }
 

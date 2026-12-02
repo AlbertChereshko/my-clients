@@ -6,6 +6,8 @@ import { showToast } from '../stores/toast';
 import type { Appointment, PaymentMethod, PaymentStatus, AppointmentStatus, DiscountType } from '../lib/types';
 import { previewTotals, validateDraft, type AppointmentDraft } from '../lib/validation';
 import { findConflicts } from '../lib/conflicts';
+import { freeSlots } from '../lib/slots';
+import { whatsappUrl } from '../lib/reminder';
 import { dateKeyOf, timeOf, toDateKey } from '../lib/dates';
 import { formatEUR } from '../lib/money';
 import { newId } from '../lib/ids';
@@ -14,6 +16,8 @@ import ConfirmDialog from '../components/ConfirmDialog.vue';
 import EmptyState from '../components/EmptyState.vue';
 import FormField from '../components/FormField.vue';
 import Icon from '../components/Icon.vue';
+
+const DRAFT_KEY = 'mc.draft';
 
 const props = defineProps<{ id?: string }>();
 const route = useRoute();
@@ -25,7 +29,7 @@ const notFound = computed(() => isEdit.value && data.loaded && !existing.value);
 
 const PAYMENT_METHODS: PaymentMethod[] = ['cash', 'card', 'bank_transfer', 'other'];
 const PAYMENT_STATUSES: PaymentStatus[] = ['unpaid', 'partial', 'paid'];
-const APPOINTMENT_STATUSES: AppointmentStatus[] = ['planned', 'completed', 'cancelled'];
+const APPOINTMENT_STATUSES: AppointmentStatus[] = ['planned', 'completed', 'cancelled', 'no_show'];
 const DISCOUNT_TYPES: DiscountType[] = ['none', 'percent', 'eur'];
 
 const draft = reactive<AppointmentDraft>({
@@ -42,12 +46,28 @@ const draft = reactive<AppointmentDraft>({
   paymentMethod: null,
   paidEuros: '',
   notes: '',
+  procedureNotes: '',
 });
 
-// Pre-fill from links: /appointments/new?clientId=...&date=YYYY-MM-DD
+// Back from "New client": restore what was typed so far.
+if (!isEdit.value && route.query.restore === '1') {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (raw) Object.assign(draft, JSON.parse(raw) as AppointmentDraft);
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // storage unavailable: start with an empty form
+  }
+}
+
+// Pre-fill from links: /appointments/new?clientId=&serviceId=&date=YYYY-MM-DD
 if (!isEdit.value) {
   if (typeof route.query.date === 'string') draft.date = route.query.date;
   if (typeof route.query.clientId === 'string') draft.clientId = route.query.clientId;
+  if (typeof route.query.serviceId === 'string') {
+    draft.serviceId = route.query.serviceId;
+    onServiceChange();
+  }
 }
 
 // Fill the form once when editing and the appointment has loaded.
@@ -72,6 +92,7 @@ watch(
       paymentMethod: a.paymentMethod,
       paidEuros: a.paymentStatus === 'partial' ? (a.paidCents / 100).toFixed(2) : '',
       notes: a.notes,
+      procedureNotes: a.procedureNotes,
     });
   },
   { immediate: true },
@@ -83,7 +104,20 @@ const submitted = ref(false);
 const saving = ref(false);
 const confirmDelete = ref(false);
 
-const activeClients = computed(() => data.clients.filter((c) => !c.deletedAt));
+// Completed visits per client, used to show regulars first in the picker.
+const visitCounts = computed(() => {
+  const map = new Map<string, number>();
+  for (const a of data.appointments) {
+    if (!a.deletedAt && a.status === 'completed') map.set(a.clientId, (map.get(a.clientId) ?? 0) + 1);
+  }
+  return map;
+});
+
+const activeClients = computed(() =>
+  data.clients
+    .filter((c) => !c.deletedAt)
+    .sort((a, b) => (visitCounts.value.get(b.id) ?? 0) - (visitCounts.value.get(a.id) ?? 0) || a.name.localeCompare(b.name)),
+);
 const activeServices = computed(() => data.services.filter((s) => s.active));
 const selectedClient = computed(() => activeClients.value.find((c) => c.id === draft.clientId) ?? null);
 const clientMatches = computed(() => {
@@ -99,12 +133,31 @@ const totals = computed(() => previewTotals(draft.priceEuros, draft.discountType
 const validation = computed(() => validateDraft(draft));
 const shown = computed(() => (submitted.value ? validation.value.errors : {}));
 
+const slots = computed(() =>
+  draft.date ? freeSlots(draft.date, Number(draft.durationMin), data.appointments, props.id) : [],
+);
+
 const conflicts = computed(() => {
   const v = validation.value.values;
   if (!v) return [];
   return findConflicts(data.appointments, { start: v.start, durationMin: v.durationMin, excludeId: props.id });
 });
 const clientName = (id: string) => data.clients.find((c) => c.id === id)?.name ?? '—';
+
+// WhatsApp reminder for a saved, still planned appointment.
+const reminderHref = computed(() => {
+  const a = existing.value;
+  const c = selectedClient.value;
+  if (!a || !c || a.status !== 'planned') return '';
+  const serviceName = data.services.find((s) => s.id === a.serviceId)?.name ?? '';
+  const text = t('reminder.text', {
+    name: c.name.split(' ')[0],
+    service: serviceName,
+    date: dateKeyOf(a.start),
+    time: timeOf(a.start),
+  });
+  return whatsappUrl(c.whatsapp || c.phone, text);
+});
 
 function onServiceChange() {
   const s = data.services.find((x) => x.id === draft.serviceId);
@@ -120,7 +173,13 @@ function pickClient(id: string) {
 }
 
 function openNewClient() {
-  void router.push({ name: 'client-new', query: { returnTo: route.fullPath } });
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch {
+    // ignore: the draft is simply not restored
+  }
+  const returnTo = router.resolve({ path: route.path, query: { ...route.query, restore: '1' } }).fullPath;
+  void router.push({ name: 'client-new', query: { returnTo } });
 }
 
 function goBack() {
@@ -150,11 +209,13 @@ async function save() {
     paymentMethod: v.paymentMethod,
     paidCents: v.paidCents,
     notes: v.notes,
+    procedureNotes: v.procedureNotes,
     deletedAt: null,
   };
 
   try {
     await saveAppointment(appointment);
+    sessionStorage.removeItem(DRAFT_KEY);
     showToast(t('appointment.saved'));
     goBack();
   } catch {
@@ -250,9 +311,27 @@ onMounted(() => loadAll());
       <FormField id="date" :label="t('appointment.date')" :error="shown.date">
         <input id="date" v-model="draft.date" class="input" type="date" />
       </FormField>
-      <FormField id="time" :label="t('appointment.time')" :error="shown.time">
+      <FormField id="time" :label="t('appointment.time')" :error="shown.time" :hint="t('appointment.otherTime')">
         <input id="time" v-model="draft.time" class="input" type="time" />
       </FormField>
+    </div>
+
+    <div class="slot-block">
+      <span class="slot-block__label">{{ t('appointment.freeTimes') }}</span>
+      <div v-if="slots.length > 0" class="slot-chips" role="group" :aria-label="t('appointment.freeTimes')">
+        <button
+          v-for="s in slots"
+          :key="s"
+          type="button"
+          class="slot-chip"
+          :class="{ 'is-active': draft.time === s }"
+          :aria-pressed="draft.time === s"
+          @click="draft.time = s"
+        >
+          {{ s }}
+        </button>
+      </div>
+      <p v-else class="slot-block__hint">{{ t('appointment.noSlots') }}</p>
     </div>
 
     <FormField id="duration" :label="`${t('appointment.duration')} (${t('common.minutes')})`" :error="shown.durationMin" hint="5–480, steps of 5">
@@ -339,7 +418,7 @@ onMounted(() => loadAll());
 
     <!-- Appointment status -->
     <FormField id="appointment-status" :label="t('appointment.appointmentStatus')">
-      <div id="appointment-status" class="segmented" role="group">
+      <div id="appointment-status" class="segmented segmented--wrap" role="group">
         <button
           v-for="s in APPOINTMENT_STATUSES"
           :key="s"
@@ -357,12 +436,32 @@ onMounted(() => loadAll());
       <textarea id="notes" v-model="draft.notes" class="textarea" />
     </FormField>
 
+    <FormField
+      id="procedure"
+      :label="`${t('appointment.procedure')} (${t('common.optional')})`"
+      :hint="t('appointment.procedureHint')"
+    >
+      <textarea id="procedure" v-model="draft.procedureNotes" class="textarea" />
+    </FormField>
+
     <div v-if="conflicts.length > 0" class="warning" role="status">
       <strong>{{ t('appointment.conflictWarning') }}</strong>
       <div v-for="c in conflicts" :key="c.id">
         {{ timeOf(c.start) }} · {{ clientName(c.clientId) }}
       </div>
     </div>
+
+    <a
+      v-if="reminderHref"
+      class="btn btn--ghost btn--block"
+      style="margin-bottom: 12px"
+      :href="reminderHref"
+      target="_blank"
+      rel="noopener"
+    >
+      <Icon name="whatsapp" :size="18" />
+      {{ t('appointment.remind') }}
+    </a>
 
     <div class="sticky-actions">
       <button type="submit" class="btn btn--primary btn--block" :disabled="saving">{{ t('common.save') }}</button>
