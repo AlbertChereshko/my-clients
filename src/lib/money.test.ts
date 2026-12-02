@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calcDiscountCents, calcFinalCents, eurosToCents, formatEUR } from './money';
+import { calcDiscountCents, calcFinalCents, eurosToCents, formatEUR, formatEURExact } from './money';
 
 describe('eurosToCents', () => {
   it('accepts comma and dot decimals', () => {
@@ -37,7 +37,11 @@ describe('discounts', () => {
 });
 
 describe('formatEUR', () => {
-  it('formats cents as euros', () => {
-    expect(formatEUR(4550, 'en-IE')).toContain('45.50');
+  it('shows whole euros with the symbol', () => {
+    expect(formatEUR(14350, 'en-IE')).toBe('€144');
+    expect(formatEUR(4000, 'en-IE')).toBe('€40');
+  });
+  it('keeps cents in the exact variant', () => {
+    expect(formatEURExact(5850, 'en-IE')).toContain('58.50');
   });
 });

@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import { data, loadAll, saveAppointment } from '../stores/data';
-import { showToast } from '../stores/toast';
-import type { Appointment } from '../lib/types';
-import { applyQuickAction, type QuickAction } from '../lib/quickActions';
+import { data, loadAll, quickAction } from '../stores/data';
 import { dateKeyOf, greetingKey, toDateKey, toDateTimeKey } from '../lib/dates';
 import { formatEUR } from '../lib/money';
 import { currentTheme, toggleTheme, type ThemeName } from '../lib/theme';
@@ -36,21 +33,6 @@ const overdueCount = computed(() => todays.value.filter((a) => a.status === 'pla
 
 const clientName = (id: string) => data.clients.find((c) => c.id === id)?.name ?? '—';
 const serviceName = (id: string) => data.services.find((s) => s.id === id)?.name ?? '—';
-
-const QUICK_DONE: Record<QuickAction, string> = {
-  complete: 'quick.done.complete',
-  paid: 'quick.done.paid',
-  no_show: 'quick.done.no_show',
-};
-
-async function onQuick(a: Appointment, action: QuickAction) {
-  try {
-    await saveAppointment(applyQuickAction(a, action));
-    showToast(t(QUICK_DONE[action]));
-  } catch {
-    showToast(t('errors.saveFailed'), 'error');
-  }
-}
 
 function onToggleTheme() {
   theme.value = toggleTheme();
@@ -120,12 +102,8 @@ onMounted(() => loadAll());
       :appointment="a"
       :client-name="clientName(a.clientId)"
       :service-name="serviceName(a.serviceId)"
-      @action="(type) => onQuick(a, type)"
+      @action="(type) => quickAction(a, type)"
     />
   </template>
 
-  <RouterLink class="fab" :to="{ name: 'appointment-new' }">
-    <Icon name="plus" />
-    {{ t('today.newAppointment') }}
-  </RouterLink>
 </template>

@@ -9,7 +9,7 @@ import { findConflicts } from '../lib/conflicts';
 import { freeSlots } from '../lib/slots';
 import { whatsappUrl } from '../lib/reminder';
 import { dateKeyOf, timeOf, toDateKey } from '../lib/dates';
-import { formatEUR } from '../lib/money';
+import { formatEURExact } from '../lib/money';
 import { newId } from '../lib/ids';
 import { intlLocale, t } from '../i18n';
 import ConfirmDialog from '../components/ConfirmDialog.vue';
@@ -265,8 +265,8 @@ onMounted(() => loadAll());
     <FormField id="client-search" :label="t('appointment.client')" :error="shown.clientId">
       <div v-if="selectedClient" class="picked-client">
         <span>
-          <strong>{{ selectedClient.name }}</strong>
-          <small class="muted"> · {{ selectedClient.phone }}</small>
+          <strong class="picked-client__name">{{ selectedClient.name }}</strong>
+          <span class="picked-client__phone">{{ selectedClient.phone }}</span>
         </span>
         <button type="button" class="btn btn--ghost btn--small" @click="pickerOpen = true">{{ t('common.edit') }}</button>
       </div>
@@ -371,9 +371,9 @@ onMounted(() => loadAll());
     <div v-if="totals" class="totals">
       <span>
         <small>{{ t('appointment.finalPrice') }}</small>
-        {{ formatEUR(totals.finalCents, intlLocale()) }}
+        {{ formatEURExact(totals.finalCents, intlLocale()) }}
       </span>
-      <small v-if="totals.discountCents > 0">−{{ formatEUR(totals.discountCents, intlLocale()) }}</small>
+      <small v-if="totals.discountCents > 0">−{{ formatEURExact(totals.discountCents, intlLocale()) }}</small>
     </div>
 
     <!-- Payment -->

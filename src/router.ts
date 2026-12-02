@@ -8,6 +8,7 @@ import ClientsView from './views/ClientsView.vue';
 import ClientProfileView from './views/ClientProfileView.vue';
 import ClientFormView from './views/ClientFormView.vue';
 import PlaceholderView from './views/PlaceholderView.vue';
+import CalendarView from './views/CalendarView.vue';
 import ServicesView from './views/ServicesView.vue';
 import ServiceFormView from './views/ServiceFormView.vue';
 
@@ -16,7 +17,7 @@ export const router = createRouter({
   routes: [
     { path: '/lock', name: 'lock', component: LockView, meta: { public: true } },
     { path: '/', name: 'today', component: TodayView },
-    { path: '/calendar', name: 'calendar', component: PlaceholderView, props: { kind: 'calendar' } },
+    { path: '/calendar', name: 'calendar', component: CalendarView },
     { path: '/appointments/new', name: 'appointment-new', component: AppointmentFormView },
     { path: '/appointments/:id', name: 'appointment-edit', component: AppointmentFormView, props: true },
     { path: '/clients', name: 'clients', component: ClientsView },

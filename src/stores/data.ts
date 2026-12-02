@@ -1,6 +1,9 @@
 import { reactive } from 'vue';
 import type { Appointment, Client, Service } from '../lib/types';
 import { repository } from '../repositories';
+import { applyQuickAction, type QuickAction } from '../lib/quickActions';
+import { showToast } from './toast';
+import { t } from '../i18n';
 
 export const data = reactive({
   loading: false,
@@ -66,4 +69,20 @@ export async function deleteAppointment(id: string): Promise<void> {
   await repository.deleteAppointment(id);
   const a = data.appointments.find((x) => x.id === id);
   if (a) a.deletedAt = new Date().toISOString();
+}
+
+const QUICK_DONE = {
+  complete: 'quick.done.complete',
+  paid: 'quick.done.paid',
+  no_show: 'quick.done.no_show',
+} as const;
+
+/** One-tap status change used by every list. Saves and reports the result. */
+export async function quickAction(a: Appointment, action: QuickAction): Promise<void> {
+  try {
+    await saveAppointment(applyQuickAction(a, action));
+    showToast(t(QUICK_DONE[action]));
+  } catch {
+    showToast(t('errors.saveFailed'), 'error');
+  }
 }

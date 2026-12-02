@@ -161,8 +161,17 @@
     "comingText": "Revenue summaries, charts and breakdowns come in the next phase."
   },
   "calendar": {
-    "comingTitle": "Calendar is next",
-    "comingText": "Day, week and month views come in the next phase."
+    "title": "Calendar",
+    "today": "Today",
+    "prev": "Previous",
+    "next": "Next",
+    "mode": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month"
+    },
+    "emptyTitle": "Nothing booked",
+    "emptyText": "No appointments on this day. Tap + to add one."
   },
   "validation": {
     "required": "This field is required",

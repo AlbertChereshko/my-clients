@@ -31,14 +31,11 @@ const lastVisit = computed(() =>
     <div class="client-card__main">
       <div class="client-card__name">{{ client.name }}</div>
       <div class="client-card__phone">{{ client.phone }}</div>
+      <div class="client-card__meta">{{ t('client.lastVisit') }}: {{ lastVisit }}</div>
       <div class="client-card__meta">
-        <span>{{ t('client.lastVisit') }}: {{ lastVisit }}</span>
-        <span>{{ t('client.visits') }}: {{ stats.visits }}</span>
+        {{ t('client.visits') }}: {{ stats.visits }} · {{ t('client.totalSpent') }}:
+        <strong>{{ formatEUR(stats.totalSpentCents, intlLocale()) }}</strong>
       </div>
-    </div>
-    <div class="client-card__spent">
-      <span>{{ t('client.totalSpent') }}</span>
-      <strong>{{ formatEUR(stats.totalSpentCents, intlLocale()) }}</strong>
     </div>
   </RouterLink>
 </template>

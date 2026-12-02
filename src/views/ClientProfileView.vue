@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { data, deleteClient, loadAll, saveAppointment } from '../stores/data';
+import { data, deleteClient, loadAll, quickAction } from '../stores/data';
 import { showToast } from '../stores/toast';
 import { computeClientStats } from '../lib/clientStats';
-import { applyQuickAction, type QuickAction } from '../lib/quickActions';
 import { suggestNextVisitKey } from '../lib/reminder';
-import type { Appointment } from '../lib/types';
 import { formatEUR } from '../lib/money';
 import { intlLocale, t } from '../i18n';
 import AppointmentCard from '../components/AppointmentCard.vue';
@@ -57,21 +55,6 @@ const consentText = computed(() =>
 const confirmOpen = ref(false);
 const clientNameOf = (id: string) => data.clients.find((c) => c.id === id)?.name ?? '—';
 const serviceNameOf = (id: string) => data.services.find((s) => s.id === id)?.name ?? '—';
-
-const QUICK_DONE: Record<QuickAction, string> = {
-  complete: 'quick.done.complete',
-  paid: 'quick.done.paid',
-  no_show: 'quick.done.no_show',
-};
-
-async function onQuick(a: Appointment, action: QuickAction) {
-  try {
-    await saveAppointment(applyQuickAction(a, action));
-    showToast(t(QUICK_DONE[action]));
-  } catch {
-    showToast(t('errors.saveFailed'), 'error');
-  }
-}
 
 function goBack() {
   if (window.history.state?.back) router.back();
@@ -190,7 +173,7 @@ onMounted(() => loadAll());
       :client-name="clientNameOf(a.clientId)"
       :service-name="serviceNameOf(a.serviceId)"
       :detail="a.procedureNotes"
-      @action="(type) => onQuick(a, type)"
+      @action="(type) => quickAction(a, type)"
     />
 
     <button type="button" class="btn btn--ghost btn--block" style="margin-top: 16px" @click="confirmOpen = true">
