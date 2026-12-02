@@ -60,7 +60,18 @@ onBeforeUnmount(() => {
           <h3 class="sheet__h">{{ t('help.howTitle') }}</h3>
           <ol><li v-for="(i, n) in items('help.how')" :key="n">{{ i }}</li></ol>
 
-          <p class="muted sheet__status">{{ t('help.status') }}</p>
+          <p class="muted sheet__status">
+            {{ t('help.status') }}
+            <svg class="cherry-cake" viewBox="0 0 44 30" width="44" height="30" aria-hidden="true">
+              <path d="M5 16h34v3a10 10 0 0 1-10 10H15A10 10 0 0 1 5 19z" fill="#e8b76a"/>
+              <path d="M5 16c3-5 6 0 9-4 3-4 6 1 9-3 3-4 6 1 9-3 3 2 5 1 8-1v6H5z" fill="#fff4e0"/>
+              <path d="M15 9Q16 3 22 2M29 9Q30 3 36 2" fill="none" stroke="#5b7f3a" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="15" cy="12" r="5.5" fill="#c8102e"/>
+              <circle cx="29" cy="12" r="5.5" fill="#c8102e"/>
+              <circle cx="13.2" cy="10.4" r="1.4" fill="#fff" opacity=".6"/>
+              <circle cx="27.2" cy="10.4" r="1.4" fill="#fff" opacity=".6"/>
+            </svg>
+          </p>
         </div>
       </section>
     </div>
