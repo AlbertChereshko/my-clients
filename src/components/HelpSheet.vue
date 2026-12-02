@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, watch } from 'vue';
-import { t } from '../i18n';
+import { t, tList } from '../i18n';
 import Icon from './Icon.vue';
 
 const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 
-const items = (key: string): string[] => {
-  const value = t(key) as unknown;
-  return Array.isArray(value) ? (value as string[]) : [];
-};
+const items = (key: string): string[] => tList(key);
 
 function onKey(e: KeyboardEvent) {
   if (e.key === 'Escape' && props.open) emit('close');

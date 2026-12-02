@@ -56,6 +56,17 @@ export function t(key: string, params?: Record<string, string | number>): string
   return text;
 }
 
+/** Translate a key whose value is a list of strings, e.g. "help.master". Returns [] if missing. */
+export function tList(key: string): string[] {
+  const lookup = (lang: Lang) =>
+    key.split(".").reduce<unknown>(
+      (node, part) => (node && typeof node === "object" ? (node as Record<string, unknown>)[part] : undefined),
+      messages[lang],
+    );
+  const value = lookup(locale.value) ?? lookup("en");
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
+}
+
 /** Locale used for Intl formatting of dates and money */
 export function intlLocale(): string {
   return intlLocales[locale.value];

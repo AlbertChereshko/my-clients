@@ -31,3 +31,19 @@ describe('translations', () => {
     });
   }
 });
+
+describe('help lists', () => {
+  const sets = { en, ru, uk, de } as Record<string, Record<string, unknown>>;
+  it('has non-empty string arrays for every help list in all languages', () => {
+    for (const [lang, dict] of Object.entries(sets)) {
+      const help = dict.help as Record<string, unknown>;
+      for (const key of ['master', 'client', 'done', 'next', 'later', 'how']) {
+        const list = help[key];
+        expect(Array.isArray(list), lang + ' help.' + key).toBe(true);
+        const items = list as string[];
+        expect(items.length, lang + ' help.' + key).toBeGreaterThan(0);
+        expect(items.every((i) => typeof i === 'string' && i.trim().length > 0), lang + ' help.' + key).toBe(true);
+      }
+    }
+  });
+});

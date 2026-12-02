@@ -545,3 +545,9 @@ body {
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
 }
+
+/* Long reading text: keep sheets dense enough to read over busy content */
+.sheet,
+.settings__panel {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+}
