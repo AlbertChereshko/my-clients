@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted } from 'vue';
 import { data, loadAll, quickAction } from '../stores/data';
 import { dateKeyOf, greetingKey, toDateKey, toDateTimeKey } from '../lib/dates';
 import { formatEUR } from '../lib/money';
-import { currentTheme, toggleTheme, type ThemeName } from '../lib/theme';
 import { intlLocale, t } from '../i18n';
+import SettingsMenu from '../components/SettingsMenu.vue';
 import AppointmentCard from '../components/AppointmentCard.vue';
 import SummaryCard from '../components/SummaryCard.vue';
 import EmptyState from '../components/EmptyState.vue';
@@ -13,10 +13,11 @@ import Icon from '../components/Icon.vue';
 const now = new Date();
 const todayKey = toDateKey(now);
 const nowKey = toDateTimeKey(now);
-const theme = ref<ThemeName>(currentTheme());
 
-const dateLabel = new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
-const greeting = t(greetingKey(now.getHours()));
+const dateLabel = computed(() =>
+  new Intl.DateTimeFormat(intlLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(now),
+);
+const greeting = computed(() => t(greetingKey(now.getHours())));
 
 const todays = computed(() =>
   data.appointments
@@ -34,10 +35,6 @@ const overdueCount = computed(() => todays.value.filter((a) => a.status === 'pla
 const clientName = (id: string) => data.clients.find((c) => c.id === id)?.name ?? '—';
 const serviceName = (id: string) => data.services.find((s) => s.id === id)?.name ?? '—';
 
-function onToggleTheme() {
-  theme.value = toggleTheme();
-}
-
 onMounted(() => loadAll());
 </script>
 
@@ -51,15 +48,7 @@ onMounted(() => loadAll());
       <RouterLink class="icon-btn" :aria-label="t('today.services')" :title="t('today.services')" :to="{ name: 'services' }">
         <Icon name="list" />
       </RouterLink>
-      <button
-        type="button"
-        class="icon-btn"
-        :aria-label="t('today.theme')"
-        :title="t('today.theme')"
-        @click="onToggleTheme"
-      >
-        <Icon name="palette" />
-      </button>
+      <SettingsMenu />
     </div>
   </header>
 
@@ -76,7 +65,7 @@ onMounted(() => loadAll());
   </template>
 
   <template v-else>
-    <section class="summary-grid" aria-label="Summary">
+    <section class="summary-grid" :aria-label="t('a11y.summary')">
       <SummaryCard :label="t('today.summaryAppointments')" :value="String(active.length)" :hint="t('today.hintAppointments')" />
       <SummaryCard
         :label="t('today.summaryExpected')"

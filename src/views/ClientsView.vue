@@ -77,7 +77,7 @@ onMounted(() => loadAll());
       <input v-model="search" type="search" :placeholder="t('client.search')" :aria-label="t('client.search')" />
     </div>
 
-    <div class="chips" role="group" aria-label="Filter">
+    <div class="chips" role="group" :aria-label="t('a11y.filter')">
       <button
         v-for="f in filters"
         :key="f.key"

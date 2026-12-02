@@ -4,6 +4,8 @@
 const ITERATIONS = 150_000;
 const STORAGE_KEY = 'mc.pin';
 
+export const PIN_LENGTH = 4;
+
 export interface PinRecord {
   salt: string; // base64
   hash: string; // base64
@@ -17,8 +19,7 @@ const toBase64 = (buf: ArrayBuffer | Uint8Array): string => {
   return btoa(binary);
 };
 
-const fromBase64 = (value: string): Uint8Array =>
-  Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
+const fromBase64 = (value: string): Uint8Array => Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
 
 async function derive(pin: string, salt: Uint8Array, iterations: number): Promise<ArrayBuffer> {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, [
@@ -31,7 +32,7 @@ async function derive(pin: string, salt: Uint8Array, iterations: number): Promis
   );
 }
 
-export const isValidPinFormat = (pin: string): boolean => /^\d{4,6}$/.test(pin);
+export const isValidPinFormat = (pin: string): boolean => new RegExp(`^\\d{${PIN_LENGTH}}$`).test(pin);
 
 export async function createPinRecord(pin: string): Promise<PinRecord> {
   const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -63,5 +64,13 @@ export function savePinRecord(record: PinRecord): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
   } catch {
     // Storage unavailable (private mode). The lock still works for this session.
+  }
+}
+
+export function removePinRecord(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // ignore
   }
 }

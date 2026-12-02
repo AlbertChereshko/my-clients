@@ -31,7 +31,7 @@ const mode = ref<Mode>(readMode());
 const selected = ref<Date>(startOfToday());
 const todayKey = toDateKey(new Date());
 const selectedKey = computed(() => toDateKey(selected.value));
-const locale = intlLocale();
+const locale = computed(() => intlLocale());
 
 function setMode(m: Mode) {
   mode.value = m;
@@ -55,22 +55,22 @@ function pick(d: Date) {
 
 const title = computed(() => {
   const s = selected.value;
-  if (mode.value === 'month') return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(s);
+  if (mode.value === 'month') return new Intl.DateTimeFormat(locale.value, { month: 'long', year: 'numeric' }).format(s);
   if (mode.value === 'week') {
     const days = weekDays(s);
-    const f = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
+    const f = new Intl.DateTimeFormat(locale.value, { day: 'numeric', month: 'short' });
     return `${f.format(days[0])} – ${f.format(days[6])}`;
   }
-  return new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(s);
+  return new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long' }).format(s);
 });
 
 const counts = computed(() => countsByDay(data.appointments));
 const strip = computed(() => weekDays(selected.value));
 const grid = computed(() => monthGrid(selected.value));
 const weekdayLabels = computed(() =>
-  weekDays(selected.value).map((d) => new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(d)),
+  weekDays(selected.value).map((d) => new Intl.DateTimeFormat(locale.value, { weekday: 'short' }).format(d)),
 );
-const dayLabel = (d: Date) => new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric' }).format(d);
+const dayLabel = (d: Date) => new Intl.DateTimeFormat(locale.value, { weekday: 'short', day: 'numeric' }).format(d);
 
 const dayAppointments = computed(() =>
   data.appointments
@@ -80,7 +80,7 @@ const dayAppointments = computed(() =>
 const clientName = (id: string) => data.clients.find((c) => c.id === id)?.name ?? '—';
 const serviceName = (id: string) => data.services.find((s) => s.id === id)?.name ?? '—';
 const selectedLabel = computed(() =>
-  new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(selected.value),
+  new Intl.DateTimeFormat(locale.value, { weekday: 'long', day: 'numeric', month: 'long' }).format(selected.value),
 );
 const dots = (d: Date) => Array.from({ length: Math.min(counts.value.get(toDateKey(d)) ?? 0, 3) }, (_, i) => i);
 const isOtherMonth = (d: Date) => d.getMonth() !== selected.value.getMonth();
@@ -124,7 +124,7 @@ onMounted(() => loadAll());
   </div>
 
   <!-- Month grid -->
-  <section v-if="mode === 'month'" class="cal-section" aria-label="Month">
+  <section v-if="mode === 'month'" class="cal-section" :aria-label="t('a11y.month')">
     <div class="cal-grid">
       <span v-for="(w, i) in weekdayLabels" :key="i" class="cal-weekday">{{ w }}</span>
       <button
@@ -149,7 +149,7 @@ onMounted(() => loadAll());
   </section>
 
   <!-- Week strip -->
-  <section v-if="mode === 'week'" class="cal-section" aria-label="Week">
+  <section v-if="mode === 'week'" class="cal-section" :aria-label="t('a11y.week')">
     <div class="cal-grid cal-grid--week">
       <button
         v-for="d in strip"

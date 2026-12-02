@@ -24,23 +24,58 @@
     "none": "None",
     "confirm": "Confirm",
     "minutes": "min",
-    "continue": "Continue"
+    "continue": "Continue",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "a11y": {
+    "summary": "Summary",
+    "filter": "Filter",
+    "month": "Month",
+    "week": "Week",
+    "day": "Day",
+    "settings": "Settings",
+    "moreMenu": "Open settings"
   },
   "greeting": {
     "morning": "Good morning",
     "afternoon": "Good afternoon",
     "evening": "Good evening"
   },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "language": "Language",
+    "account": "Account",
+    "signInGoogle": "Sign in with Google",
+    "signOut": "Sign out",
+    "notConfigured": "Google sign-in is not set up yet",
+    "syncSoon": "Sync between devices will be added in the next phase.",
+    "security": "Security",
+    "changePin": "Change PIN",
+    "fingerprint": "Unlock with fingerprint",
+    "fingerprintOn": "On",
+    "fingerprintOff": "Off",
+    "fingerprintUnavailable": "This device has no fingerprint sensor, or it is not set up",
+    "fingerprintFailed": "Fingerprint could not be set up",
+    "pinChanged": "Enter a new PIN"
+  },
   "lock": {
     "setupTitle": "Create your PIN",
-    "setupText": "Choose a 4–6 digit PIN. It locks the app on this device.",
+    "setupText": "Choose a 4-digit PIN. It locks the app on this device.",
     "confirmTitle": "Repeat the PIN",
     "enterTitle": "Enter your PIN",
     "enterText": "Unlock My Clients",
     "mismatch": "PINs do not match. Start again.",
     "wrong": "Wrong PIN",
-    "invalid": "Use 4–6 digits",
-    "unlock": "Unlock"
+    "invalid": "Use 4 digits",
+    "unlock": "Unlock",
+    "fingerprintButton": "Use fingerprint",
+    "forgotPin": "Forgot PIN?",
+    "resetTitle": "Reset the PIN?",
+    "resetMessage": "You will create a new PIN. Your clients and appointments are not deleted."
   },
   "today": {
     "title": "Today",
@@ -55,8 +90,7 @@
     "scheduleTitle": "Schedule",
     "emptyTitle": "Nothing planned today",
     "emptyText": "Enjoy the free time, or add an appointment.",
-    "theme": "Switch colour theme",
-    "newAppointment": "New Appointment",
+    "newAppointment": "New appointment",
     "pastOpen": "{count} past appointments are still marked as planned. Mark them as completed or no-show.",
     "services": "Services"
   },
@@ -74,11 +108,11 @@
   "method": {
     "cash": "Cash",
     "card": "Card",
-    "bank_transfer": "Bank transfer",
+    "bank_transfer": "Transfer",
     "other": "Other"
   },
   "discount": {
-    "none": "No discount",
+    "none": "None",
     "percent": "%",
     "eur": "€"
   },
@@ -111,7 +145,7 @@
     "pickClientFirst": "Choose a client",
     "freeTimes": "Free times",
     "noSlots": "No free time for this length on this day",
-    "otherTime": "Any other time: type it here",
+    "otherTime": "Or type another time",
     "procedure": "Procedure notes",
     "procedureHint": "Colours, formulas, products. Only you see this.",
     "remind": "Send WhatsApp reminder"
@@ -156,9 +190,15 @@
     "repeat": "Book again",
     "noShows": "No-shows"
   },
-  "finance": {
-    "comingTitle": "Finance is next",
-    "comingText": "Revenue summaries, charts and breakdowns come in the next phase."
+  "quick": {
+    "complete": "Complete",
+    "paid": "Paid",
+    "noShow": "No-show",
+    "done": {
+      "complete": "Marked as completed",
+      "paid": "Marked as paid",
+      "no_show": "Marked as no-show"
+    }
   },
   "calendar": {
     "title": "Calendar",
@@ -171,34 +211,11 @@
       "month": "Month"
     },
     "emptyTitle": "Nothing booked",
-    "emptyText": "No appointments on this day. Tap + to add one."
+    "emptyText": "No appointments on this day. Tap New to add one."
   },
-  "validation": {
-    "required": "This field is required",
-    "invalidAmount": "Enter a valid amount, for example 45 or 45,50",
-    "invalidTime": "Enter a time like 14:30",
-    "durationStep": "Use 5 to 480 minutes, in steps of 5",
-    "percentRange": "Enter a percentage from 0 to 100",
-    "discountTooHigh": "Discount cannot be higher than the price",
-    "paidTooHigh": "Use Paid instead if the full amount is paid",
-    "paymentMethodRequired": "Choose how the client paid",
-    "invalidEmail": "Enter a valid email address",
-    "invalidPhone": "Enter a phone number with at least 6 digits"
-  },
-  "errors": {
-    "loadFailed": "Could not load data. Check your connection and try again.",
-    "saveFailed": "Could not save. Please try again.",
-    "deleteFailed": "Could not delete. Please try again."
-  },
-  "quick": {
-    "complete": "Complete",
-    "paid": "Paid",
-    "noShow": "No-show",
-    "done": {
-      "complete": "Marked as completed",
-      "paid": "Marked as paid",
-      "no_show": "Marked as no-show"
-    }
+  "finance": {
+    "comingTitle": "Finance is next",
+    "comingText": "Revenue summaries, charts and breakdowns come in the next phase."
   },
   "reminder": {
     "text": "Hi {name}! Reminder: your {service} is on {date} at {time}. See you soon!"
@@ -217,5 +234,22 @@
     "emptyText": "Add the services you offer to speed up booking.",
     "add": "Add service",
     "saved": "Service saved"
+  },
+  "validation": {
+    "required": "This field is required",
+    "invalidAmount": "Enter a valid amount, for example 45 or 45,50",
+    "invalidTime": "Enter a time like 14:30",
+    "durationStep": "Use 5 to 480 minutes, in steps of 5",
+    "percentRange": "Enter a percentage from 0 to 100",
+    "discountTooHigh": "Discount cannot be higher than the price",
+    "paidTooHigh": "Use Paid instead if the full amount is paid",
+    "paymentMethodRequired": "Choose how the client paid",
+    "invalidEmail": "Enter a valid email address",
+    "invalidPhone": "Enter a phone number with at least 6 digits"
+  },
+  "errors": {
+    "loadFailed": "Could not load data. Check your connection and try again.",
+    "saveFailed": "Could not save. Please try again.",
+    "deleteFailed": "Could not delete. Please try again."
   }
 }
