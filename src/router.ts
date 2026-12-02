@@ -10,7 +10,7 @@ import ClientFormView from './views/ClientFormView.vue';
 import PlaceholderView from './views/PlaceholderView.vue';
 
 export const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/lock', name: 'lock', component: LockView, meta: { public: true } },
     { path: '/', name: 'today', component: TodayView },
