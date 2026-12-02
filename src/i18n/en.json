@@ -35,7 +35,8 @@
     "week": "Week",
     "day": "Day",
     "settings": "Settings",
-    "moreMenu": "Open settings"
+    "moreMenu": "Open settings",
+    "help": "About the app"
   },
   "greeting": {
     "morning": "Good morning",
@@ -268,5 +269,59 @@
     "visitsCount": "Visits: {count}",
     "emptyTitle": "No finished visits yet",
     "emptyText": "Completed appointments appear here with their totals."
+  },
+  "help": {
+    "title": "About My Clients",
+    "intro": "An app for beauty masters who work alone or run a small salon. Clients, appointments, payments and income in one place, on your phone, without spreadsheets or notebooks.",
+    "forWhomTitle": "Who it is for",
+    "forWhomBody": "Nail, lash, brow and cosmetology masters, hairdressers, massage therapists, and small salons where the owner needs to see the schedule and income.",
+    "masterTitle": "For the master: earn more, track everything",
+    "master": [
+      "See today: appointments, expected income, unpaid amounts.",
+      "Book in a few taps: client, service, free times, discount, payment.",
+      "Mark done, paid or no-show right from the list.",
+      "Find clients who have not visited for a while and book them again.",
+      "See real money: earned, received, average check, discounts, unpaid."
+    ],
+    "clientTitle": "For the client: convenience and value",
+    "client": [
+      "A reminder about the visit goes out in advance, in WhatsApp.",
+      "Easy to come back: a suggested date and the same service.",
+      "Notes on colours and formulas help repeat a good result.",
+      "A clear final price after the discount."
+    ],
+    "doneTitle": "Ready now",
+    "done": [
+      "Today, calendar (day, week, month) and clients with filters.",
+      "Services with prices and durations, hidden services.",
+      "Finance: periods, chart, breakdown by service and payment method.",
+      "PIN code (4 digits) and fingerprint unlock on the device.",
+      "Light and dark theme. Languages: English, Russian, Ukrainian, German.",
+      "Google sign-in shows the master's profile (after setup)."
+    ],
+    "nextTitle": "Next",
+    "next": [
+      "Sync between phone and laptop through a Google account.",
+      "Reminders a day before the visit, with a request to confirm.",
+      "Online booking by a link, without chats.",
+      "Expenses and taxes, so profit is visible, not only revenue.",
+      "Reports to a spreadsheet or PDF."
+    ],
+    "laterTitle": "Later",
+    "later": [
+      "Before and after photos of work.",
+      "Loyalty: bonuses for regular clients, birthday gifts.",
+      "Offline mode with delayed sync.",
+      "Several masters in one salon."
+    ],
+    "howTitle": "How to start",
+    "how": [
+      "Open the link on your phone and add the app to the home screen.",
+      "Create a 4-digit PIN and, if available, turn on fingerprint unlock.",
+      "Add your services with prices and durations.",
+      "Add clients and first appointments."
+    ],
+    "status": "Status of the project at the moment of writing. Plans may change.",
+    "close": "Close"
   }
 }

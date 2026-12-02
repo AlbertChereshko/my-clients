@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { data, loadAll, quickAction } from '../stores/data';
 import { dateKeyOf, greetingKey, toDateKey, toDateTimeKey } from '../lib/dates';
 import { formatEUR } from '../lib/money';
 import { intlLocale, t } from '../i18n';
 import SettingsMenu from '../components/SettingsMenu.vue';
+import HelpSheet from '../components/HelpSheet.vue';
 import AppointmentCard from '../components/AppointmentCard.vue';
 import SummaryCard from '../components/SummaryCard.vue';
 import EmptyState from '../components/EmptyState.vue';
@@ -35,6 +36,8 @@ const overdueCount = computed(() => todays.value.filter((a) => a.status === 'pla
 const clientName = (id: string) => data.clients.find((c) => c.id === id)?.name ?? '—';
 const serviceName = (id: string) => data.services.find((s) => s.id === id)?.name ?? '—';
 
+const helpOpen = ref(false);
+
 onMounted(() => loadAll());
 </script>
 
@@ -48,9 +51,14 @@ onMounted(() => loadAll());
       <RouterLink class="icon-btn" :aria-label="t('today.services')" :title="t('today.services')" :to="{ name: 'services' }">
         <Icon name="list" />
       </RouterLink>
+      <button type="button" class="icon-btn" :aria-label="t('a11y.help')" :title="t('a11y.help')" @click="helpOpen = true">
+        <Icon name="help" />
+      </button>
       <SettingsMenu />
     </div>
   </header>
+
+  <HelpSheet :open="helpOpen" @close="helpOpen = false" />
 
   <div v-if="data.error" class="card error-card">
     <p>{{ t(data.error) }}</p>

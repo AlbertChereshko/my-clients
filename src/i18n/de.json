@@ -35,7 +35,8 @@
     "week": "Woche",
     "day": "Tag",
     "settings": "Einstellungen",
-    "moreMenu": "Einstellungen öffnen"
+    "moreMenu": "Einstellungen öffnen",
+    "help": "Über die App"
   },
   "greeting": {
     "morning": "Guten Morgen",
@@ -268,5 +269,59 @@
     "visitsCount": "Besuche: {count}",
     "emptyTitle": "Noch keine abgeschlossenen Termine",
     "emptyText": "Hier erscheinen die Summen abgeschlossener Termine."
+  },
+  "help": {
+    "title": "Über My Clients",
+    "intro": "Eine App für Beauty-Profis, die allein arbeiten oder ein kleines Studio führen. Kunden, Termine, Zahlungen und Umsatz an einem Ort, auf dem Handy, ohne Tabellen und Notizblock.",
+    "forWhomTitle": "Für wen",
+    "forWhomBody": "Nagel-, Wimpern-, Brow- und Kosmetik-Profis, Friseure, Masseure und kleine Studios, in denen der Inhaber Terminplan und Umsatz im Blick behalten will.",
+    "masterTitle": "Für dich: mehr verdienen und alles erfassen",
+    "master": [
+      "Heute auf einen Blick: Termine, erwarteter Umsatz, offene Beträge.",
+      "Buchen in wenigen Schritten: Kunde, Leistung, freie Zeit, Rabatt, Zahlung.",
+      "Erledigt, bezahlt oder nicht erschienen direkt in der Liste markieren.",
+      "Kunden finden, die lange nicht da waren, und erneut buchen.",
+      "Echte Zahlen: Umsatz, Eingang, Durchschnittsbetrag, Rabatte, offen."
+    ],
+    "clientTitle": "Für den Kunden: bequem und lohnend",
+    "client": [
+      "Die Terminerinnerung kommt vorab per WhatsApp.",
+      "Leicht wiederkommen: vorgeschlagenes Datum und dieselbe Leistung.",
+      "Notizen zu Farben und Rezepturen helfen, ein gutes Ergebnis zu wiederholen.",
+      "Ein klarer Endpreis nach dem Rabatt."
+    ],
+    "doneTitle": "Schon fertig",
+    "done": [
+      "Heute, Kalender (Tag, Woche, Monat) und Kunden mit Filtern.",
+      "Leistungen mit Preis und Dauer, ausgeblendete Leistungen.",
+      "Finanzen: Zeiträume, Diagramm, Aufteilung nach Leistung und Zahlungsart.",
+      "4-stellige PIN und Entsperren per Fingerabdruck auf dem Gerät.",
+      "Helles und dunkles Design. Sprachen: Englisch, Russisch, Ukrainisch, Deutsch.",
+      "Die Google-Anmeldung zeigt dein Profil (nach der Einrichtung)."
+    ],
+    "nextTitle": "Als Nächstes",
+    "next": [
+      "Synchronisation zwischen Handy und Laptop über ein Google-Konto.",
+      "Erinnerungen einen Tag vorher mit der Bitte um Bestätigung.",
+      "Online-Buchung über einen Link, ohne Chats.",
+      "Ausgaben und Steuern, damit der Gewinn sichtbar ist, nicht nur der Umsatz.",
+      "Berichte als Tabelle oder PDF."
+    ],
+    "laterTitle": "Später",
+    "later": [
+      "Fotos der Arbeiten vorher und nachher.",
+      "Treueprogramm: Bonus für Stammkunden, Geburtstagsgeschenke.",
+      "Offline-Modus mit verzögerter Synchronisation.",
+      "Mehrere Profis in einem Studio."
+    ],
+    "howTitle": "So startest du",
+    "how": [
+      "Öffne den Link auf dem Handy und füge die App dem Startbildschirm hinzu.",
+      "Lege eine 4-stellige PIN fest und aktiviere, falls möglich, das Entsperren per Fingerabdruck.",
+      "Trage deine Leistungen mit Preis und Dauer ein.",
+      "Lege Kunden und die ersten Termine an."
+    ],
+    "status": "Stand des Projekts zum Zeitpunkt der Erstellung. Pläne können sich ändern.",
+    "close": "Schließen"
   }
 }
