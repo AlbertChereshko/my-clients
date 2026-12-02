@@ -475,3 +475,73 @@ h1, h2, h3 { line-height: 1.2; overflow-wrap: break-word; }
 .sheet__intro { font-size: 1rem; color: var(--text-muted); margin-bottom: 8px; }
 .sheet__h { margin: 16px 0 6px; font-size: 0.95rem; font-weight: 650; }
 .sheet__status { margin-top: 16px; font-size: 0.85rem; }
+
+/* ==========================================================================
+   Liquid Glass: frosted surfaces over a soft colour backdrop (iOS-like).
+   Overrides the base components above; colours come from theme.css.
+   ========================================================================== */
+body {
+  background:
+    radial-gradient(120% 60% at 0% 0%, var(--page-glow-1) 0%, transparent 60%),
+    radial-gradient(100% 55% at 100% 35%, var(--page-glow-2) 0%, transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+.card,
+.summary-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 26px;
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.summary-card--accent {
+  background: color-mix(in srgb, var(--accent) 16%, var(--glass));
+}
+
+.icon-btn,
+.btn--ghost {
+  background: var(--glass-strong);
+  border-color: var(--glass-edge);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Floating tab bar */
+.bottom-nav {
+  width: calc(100% - 28px);
+  max-width: 452px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  padding: 6px 8px;
+  border-radius: 34px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-strong);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.bottom-nav__fab {
+  width: 52px; height: 52px; border-radius: 50%;
+}
+
+.fab {
+  border-radius: 22px;
+}
+
+.settings__panel,
+.sheet {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+}
+.sheet { border-radius: 30px 30px 0 0; }
+
+.appt-card,
+.client-card {
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}

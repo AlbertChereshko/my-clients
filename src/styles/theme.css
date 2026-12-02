@@ -14,6 +14,12 @@
   --danger: #b3261e;
   --shadow: 0 6px 18px rgba(90, 60, 50, 0.08);
   --shadow-strong: 0 10px 24px rgba(157, 85, 99, 0.35);
+  /* Liquid Glass surfaces */
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.74);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --page-glow-1: #fbe3e8;
+  --page-glow-2: #e6d7f2;
 
   --planned-text: #2456a6;
   --planned-bg: #e4eefb;
@@ -48,6 +54,12 @@
   --danger: #ff6b6b;
   --shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
   --shadow-strong: 0 10px 24px rgba(200, 16, 46, 0.45);
+  /* Liquid Glass surfaces */
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-strong: rgba(34, 32, 40, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --page-glow-1: #3a1419;
+  --page-glow-2: #1f1a2e;
 
   --planned-text: #9cc2ff;
   --planned-bg: #1a2a40;
