@@ -213,10 +213,6 @@
     "emptyTitle": "Keine Termine",
     "emptyText": "An diesem Tag gibt es keine Termine. Tippe auf Neu, um einen anzulegen."
   },
-  "finance": {
-    "comingTitle": "Finanzen folgen als Nächstes",
-    "comingText": "Umsatzübersichten, Diagramme und Aufschlüsselungen kommen in der nächsten Phase."
-  },
   "reminder": {
     "text": "Hallo {name}! Kurze Erinnerung: dein Termin für {service} ist am {date} um {time}. Bis bald!"
   },
@@ -251,5 +247,26 @@
     "loadFailed": "Daten konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
     "saveFailed": "Speichern nicht möglich. Bitte erneut versuchen.",
     "deleteFailed": "Löschen nicht möglich. Bitte erneut versuchen."
+  },
+  "finance": {
+    "title": "Finanzen",
+    "periods": {
+      "today": "Heute",
+      "week": "Woche",
+      "month": "Monat",
+      "year": "Jahr"
+    },
+    "earned": "Umsatz",
+    "received": "Eingenommen",
+    "completed": "Abgeschlossene Termine",
+    "avgCheck": "Durchschnittlicher Betrag",
+    "discounts": "Gewährte Rabatte",
+    "unpaid": "Noch offen",
+    "chart": "Umsatz nach Zeitraum",
+    "byService": "Nach Leistung",
+    "byMethod": "Nach Zahlungsart",
+    "visitsCount": "Besuche: {count}",
+    "emptyTitle": "Noch keine abgeschlossenen Termine",
+    "emptyText": "Hier erscheinen die Summen abgeschlossener Termine."
   }
 }

@@ -439,3 +439,19 @@ h1, h2, h3 { line-height: 1.2; overflow-wrap: break-word; }
 }
 .switch.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
 .switch:disabled { opacity: 0.5; }
+
+/* ---------- Finance ---------- */
+.fin-grid .summary-card { min-height: 96px; }
+.chart { padding: 14px 10px 10px; }
+.chart__bars { display: flex; align-items: flex-end; gap: 3px; height: 140px; }
+.chart__col { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.chart__bar { width: 100%; max-width: 22px; min-height: 2px; border-radius: 6px 6px 2px 2px; background: var(--accent); }
+.chart__bar.is-empty { background: var(--surface-2); }
+.chart__label { font-size: 0.66rem; color: var(--text-muted); line-height: 1; font-variant-numeric: tabular-nums; }
+.fin-list { list-style: none; margin: 0; padding: 4px 16px; }
+.fin-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.fin-list li:last-child { border-bottom: 0; }
+.fin-list__main { display: flex; flex-direction: column; min-width: 0; }
+.fin-list__name { font-weight: 600; overflow-wrap: anywhere; }
+.fin-list__meta { font-size: 0.85rem; color: var(--text-muted); }
+.fin-list__value { white-space: nowrap; font-variant-numeric: tabular-nums; }

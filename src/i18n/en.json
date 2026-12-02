@@ -213,10 +213,6 @@
     "emptyTitle": "Nothing booked",
     "emptyText": "No appointments on this day. Tap New to add one."
   },
-  "finance": {
-    "comingTitle": "Finance is next",
-    "comingText": "Revenue summaries, charts and breakdowns come in the next phase."
-  },
   "reminder": {
     "text": "Hi {name}! Reminder: your {service} is on {date} at {time}. See you soon!"
   },
@@ -251,5 +247,26 @@
     "loadFailed": "Could not load data. Check your connection and try again.",
     "saveFailed": "Could not save. Please try again.",
     "deleteFailed": "Could not delete. Please try again."
+  },
+  "finance": {
+    "title": "Finance",
+    "periods": {
+      "today": "Today",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year"
+    },
+    "earned": "Earned",
+    "received": "Received",
+    "completed": "Completed visits",
+    "avgCheck": "Average check",
+    "discounts": "Discounts given",
+    "unpaid": "Not yet paid",
+    "chart": "Earned by period",
+    "byService": "By service",
+    "byMethod": "By payment method",
+    "visitsCount": "Visits: {count}",
+    "emptyTitle": "No finished visits yet",
+    "emptyText": "Completed appointments appear here with their totals."
   }
 }

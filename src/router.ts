@@ -7,7 +7,7 @@ import AppointmentFormView from './views/AppointmentFormView.vue';
 import ClientsView from './views/ClientsView.vue';
 import ClientProfileView from './views/ClientProfileView.vue';
 import ClientFormView from './views/ClientFormView.vue';
-import PlaceholderView from './views/PlaceholderView.vue';
+import FinanceView from './views/FinanceView.vue';
 import CalendarView from './views/CalendarView.vue';
 import ServicesView from './views/ServicesView.vue';
 import ServiceFormView from './views/ServiceFormView.vue';
@@ -27,7 +27,7 @@ export const router = createRouter({
     { path: '/services', name: 'services', component: ServicesView },
     { path: '/services/new', name: 'service-new', component: ServiceFormView },
     { path: '/services/:id/edit', name: 'service-edit', component: ServiceFormView, props: true },
-    { path: '/finance', name: 'finance', component: PlaceholderView, props: { kind: 'finance' } },
+    { path: '/finance', name: 'finance', component: FinanceView },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 });
