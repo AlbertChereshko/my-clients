@@ -1,6 +1,7 @@
 import type { Appointment, Client, Service } from '../lib/types';
 import type { AppRepository } from './types';
 import { createDemoData, type DemoData } from '../data/demo';
+import { locale } from '../i18n';
 
 /** In-memory data with a fake network delay, so loading states are visible during development. */
 export class MockRepository implements AppRepository {
@@ -8,7 +9,14 @@ export class MockRepository implements AppRepository {
   private services: Service[];
   private appointments: Appointment[];
 
-  constructor(seed: DemoData = createDemoData(), private delayMs = 300) {
+  /** Replace all in-memory data with a fresh seed (used when the demo language changes). */
+  reseed(seed: DemoData): void {
+    this.clients = structuredClone(seed.clients);
+    this.services = structuredClone(seed.services);
+    this.appointments = structuredClone(seed.appointments);
+  }
+
+  constructor(seed: DemoData = createDemoData(new Date(), locale.value), private delayMs = 300) {
     this.clients = structuredClone(seed.clients);
     this.services = structuredClone(seed.services);
     this.appointments = structuredClone(seed.appointments);

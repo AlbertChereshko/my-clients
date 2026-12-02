@@ -5,6 +5,7 @@ import { session } from '../stores/session';
 import { showToast } from '../stores/toast';
 import { applyTheme, currentTheme, type ThemeName } from '../lib/theme';
 import { LANGS, locale, setLang, t, type Lang } from '../i18n';
+import { reseedDemo } from '../stores/data';
 import { biometricAvailable, disableBiometric, enableBiometric, hasBiometric } from '../lib/biometric';
 import { removePinRecord } from '../lib/pin';
 import { clearProfile, GOOGLE_CLIENT_ID, loadProfile, renderGoogleButton, saveProfile, type Profile } from '../lib/auth';
@@ -36,6 +37,7 @@ function setTheme(name: ThemeName) {
 
 function chooseLang(code: Lang) {
   setLang(code);
+  reseedDemo();
 }
 
 async function renderSignIn() {

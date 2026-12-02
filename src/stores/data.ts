@@ -1,3 +1,6 @@
+import { createDemoData } from '../data/demo';
+import { locale } from '../i18n';
+import { mockRepository } from '../repositories';
 import { reactive } from 'vue';
 import type { Appointment, Client, Service } from '../lib/types';
 import { repository } from '../repositories';
@@ -85,4 +88,10 @@ export async function quickAction(a: Appointment, action: QuickAction): Promise<
   } catch {
     showToast(t('errors.saveFailed'), 'error');
   }
+}
+
+/** Rebuild the demo data in the current language (called when the language changes). */
+export async function reseedDemo(): Promise<void> {
+  mockRepository.reseed(createDemoData(new Date(), locale.value));
+  await loadAll(true);
 }

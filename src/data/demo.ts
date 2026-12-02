@@ -1,6 +1,7 @@
 import type { Appointment, Client, Service, AppointmentStatus, PaymentStatus, PaymentMethod, DiscountType } from '../lib/types';
 import { addDays, toDateKey } from '../lib/dates';
 import { calcDiscountCents, calcFinalCents } from '../lib/money';
+import type { Lang } from '../i18n/index';
 
 // Demo data is generated relative to "today", so the dashboard always has something to show.
 // Fictional names and phone numbers.
@@ -13,6 +14,29 @@ const services: Service[] = [
   { id: 'svc-5', name: 'Brow shaping', priceCents: 1800, durationMin: 30, active: true },
   { id: 'svc-6', name: 'Facial cleansing', priceCents: 5500, durationMin: 60, active: true },
 ];
+
+// Visible demo text in each UI language. Names of people stay as they are.
+const SERVICE_NAMES: Record<Lang, string[]> = {
+  en: ['Classic manicure', 'Gel manicure', 'Pedicure', 'Lash extensions (classic)', 'Brow shaping', 'Facial cleansing'],
+  ru: ['Классический маникюр', 'Маникюр с гель-лаком', 'Педикюр', 'Наращивание ресниц (классика)', 'Коррекция бровей', 'Чистка лица'],
+  uk: ['Класичний манікюр', 'Манікюр з гель-лаком', 'Педикюр', 'Нарощування вій (класика)', 'Корекція брів', 'Чищення обличчя'],
+  de: ['Klassische Maniküre', 'Gel-Maniküre', 'Pediküre', 'Wimpernverlängerung (Classic)', 'Augenbrauen-Styling', 'Gesichtsreinigung'],
+};
+
+const CLIENT_NOTES: Record<Lang, Record<string, string>> = {
+  en: { 'cl-1': 'Prefers nude shades. Allergic to latex gloves.', 'cl-3': 'Comes every 4 weeks.', 'cl-6': 'Sensitive skin.' },
+  ru: { 'cl-1': 'Любит нюдовые оттенки. Аллергия на латексные перчатки.', 'cl-3': 'Приходит раз в 4 недели.', 'cl-6': 'Чувствительная кожа.' },
+  uk: { 'cl-1': 'Любить нюдові відтінки. Алергія на латексні рукавички.', 'cl-3': 'Приходить раз на 4 тижні.', 'cl-6': 'Чутлива шкіра.' },
+  de: { 'cl-1': 'Bevorzugt Nude-Töne. Allergisch gegen Latexhandschuhe.', 'cl-3': 'Kommt alle 4 Wochen.', 'cl-6': 'Empfindliche Haut.' },
+};
+
+function localizedServices(lang: Lang): Service[] {
+  return services.map((s, i) => ({ ...s, name: SERVICE_NAMES[lang][i] ?? s.name }));
+}
+
+function localizedClients(lang: Lang): Client[] {
+  return clients.map((c) => ({ ...c, notes: CLIENT_NOTES[lang][c.id] ?? c.notes }));
+}
 
 const clients: Client[] = [
   client('cl-1', 'Ana Kovačić', '+385 91 555 0101', 'ana.k@example.com', '@ana.nails', '+385915550101', '1992-03-14', 'Prefers nude shades. Allergic to latex gloves.', true),
@@ -40,10 +64,27 @@ function client(
 type Row = [number, string, number, number, AppointmentStatus, PaymentStatus, PaymentMethod | null, DiscountType, number];
 
 // Sample procedure notes for a few visits (colour, formula, products).
-const PROCEDURE_NOTES: Record<number, string> = {
-  0: 'Gel, shade 12 nude, base + 2 coats',
-  1: 'Lash set C 0.10, 2D, 120 min',
-  15: 'Classic manicure, cuticle care, clear base',
+const PROCEDURE_NOTES: Record<Lang, Record<number, string>> = {
+  en: {
+    0: 'Gel, shade 12 nude, base + 2 coats',
+    1: 'Lash set C 0.10, 2D, 120 min',
+    15: 'Classic manicure, cuticle care, clear base',
+  },
+  ru: {
+    0: 'Гель, нюд 12, база + 2 слоя',
+    1: 'Набор C 0.10, 2D, 120 мин',
+    15: 'Классический маникюр, уход за кутикулой, прозрачная база',
+  },
+  uk: {
+    0: 'Гель, нюд 12, база + 2 шари',
+    1: 'Набір C 0.10, 2D, 120 хв',
+    15: 'Класичний манікюр, догляд за кутикулою, прозора база',
+  },
+  de: {
+    0: 'Gel, Nude 12, Base + 2 Schichten',
+    1: 'Set C 0.10, 2D, 120 Min.',
+    15: 'Klassische Maniküre, Nagelhautpflege, klare Base',
+  },
 };
 
 const rows: Row[] = [
@@ -84,11 +125,13 @@ export interface DemoData {
   appointments: Appointment[];
 }
 
-export function createDemoData(now: Date = new Date()): DemoData {
+export function createDemoData(now: Date = new Date(), lang: Lang = 'en'): DemoData {
+  const svc = localizedServices(lang);
+  const cls = localizedClients(lang);
   const appointments: Appointment[] = rows.map((r, i) => {
     const [dayOffset, time, ci, si, status, paymentStatus, method, discountType, discountInput] = r;
-    const service = services[si];
-    const client = clients[ci];
+    const service = svc[si];
+    const client = cls[ci];
     const day = toDateKey(addDays(now, dayOffset));
 
     const priceCents = service.priceCents;
@@ -114,10 +157,10 @@ export function createDemoData(now: Date = new Date()): DemoData {
       paymentMethod: paymentStatus === 'unpaid' ? null : method,
       paidCents,
       notes: '',
-      procedureNotes: PROCEDURE_NOTES[i] ?? '',
+      procedureNotes: PROCEDURE_NOTES[lang][i] ?? '',
       deletedAt: null,
     };
   });
 
-  return { clients, services, appointments };
+  return { clients: cls, services: svc, appointments };
 }
