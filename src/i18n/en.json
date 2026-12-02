@@ -271,7 +271,7 @@
     "emptyText": "Completed appointments appear here with their totals."
   },
   "help": {
-    "title": "About My Clients",
+    "title": "MyClients",
     "intro": "An app for beauty masters who work alone or run a small salon. Clients, appointments, payments and income in one place, on your phone, without spreadsheets or notebooks.",
     "forWhomTitle": "Who it is for",
     "forWhomBody": "Nail, lash, brow and cosmetology masters, hairdressers, massage therapists, and small salons where the owner needs to see the schedule and income.",
@@ -321,7 +321,7 @@
       "Add your services with prices and durations.",
       "Add clients and first appointments."
     ],
-    "status": "Status of the project at the moment of writing. Plans may change.",
+    "status": "Status of the project at the moment of writing. Plans may change. 🍒🍒",
     "close": "Close"
   }
 }

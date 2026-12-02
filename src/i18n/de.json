@@ -271,7 +271,7 @@
     "emptyText": "Hier erscheinen die Summen abgeschlossener Termine."
   },
   "help": {
-    "title": "Über My Clients",
+    "title": "MyClients",
     "intro": "Eine App für Beauty-Profis, die allein arbeiten oder ein kleines Studio führen. Kunden, Termine, Zahlungen und Umsatz an einem Ort, auf dem Handy, ohne Tabellen und Notizblock.",
     "forWhomTitle": "Für wen",
     "forWhomBody": "Nagel-, Wimpern-, Brow- und Kosmetik-Profis, Friseure, Masseure und kleine Studios, in denen der Inhaber Terminplan und Umsatz im Blick behalten will.",
@@ -321,7 +321,7 @@
       "Trage deine Leistungen mit Preis und Dauer ein.",
       "Lege Kunden und die ersten Termine an."
     ],
-    "status": "Stand des Projekts zum Zeitpunkt der Erstellung. Pläne können sich ändern.",
+    "status": "Stand des Projekts zum Zeitpunkt der Erstellung. Pläne können sich ändern. 🍒🍒",
     "close": "Schließen"
   }
 }

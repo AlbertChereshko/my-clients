@@ -43,19 +43,19 @@ onBeforeUnmount(() => {
           <p>{{ t('help.forWhomBody') }}</p>
 
           <h3 class="sheet__h">{{ t('help.masterTitle') }}</h3>
-          <ul><li v-for="(i, n) in items('help.master')" :key="n">{{ i }}</li></ul>
+          <ul class="checklist"><li v-for="(i, n) in items('help.master')" :key="n">{{ i }}</li></ul>
 
           <h3 class="sheet__h">{{ t('help.clientTitle') }}</h3>
-          <ul><li v-for="(i, n) in items('help.client')" :key="n">{{ i }}</li></ul>
+          <ul class="checklist"><li v-for="(i, n) in items('help.client')" :key="n">{{ i }}</li></ul>
 
           <h3 class="sheet__h">{{ t('help.doneTitle') }}</h3>
-          <ul><li v-for="(i, n) in items('help.done')" :key="n">{{ i }}</li></ul>
+          <ul class="checklist"><li v-for="(i, n) in items('help.done')" :key="n">{{ i }}</li></ul>
 
           <h3 class="sheet__h">{{ t('help.nextTitle') }}</h3>
-          <ul><li v-for="(i, n) in items('help.next')" :key="n">{{ i }}</li></ul>
+          <ul class="checklist"><li v-for="(i, n) in items('help.next')" :key="n">{{ i }}</li></ul>
 
           <h3 class="sheet__h">{{ t('help.laterTitle') }}</h3>
-          <ul><li v-for="(i, n) in items('help.later')" :key="n">{{ i }}</li></ul>
+          <ul class="checklist"><li v-for="(i, n) in items('help.later')" :key="n">{{ i }}</li></ul>
 
           <h3 class="sheet__h">{{ t('help.howTitle') }}</h3>
           <ol><li v-for="(i, n) in items('help.how')" :key="n">{{ i }}</li></ol>
