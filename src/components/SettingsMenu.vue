@@ -5,11 +5,13 @@ import { session } from '../stores/session';
 import { showToast } from '../stores/toast';
 import { applyTheme, currentTheme, type ThemeName } from '../lib/theme';
 import { LANGS, locale, setLang, t, type Lang } from '../i18n';
-import { reseedDemo } from '../stores/data';
+import { resetData, switchDataMode } from '../stores/data';
+import { loadDataMode, type DataMode } from '../lib/dataMode';
 import { biometricAvailable, disableBiometric, enableBiometric, hasBiometric } from '../lib/biometric';
 import { removePinRecord } from '../lib/pin';
 import { clearProfile, GOOGLE_CLIENT_ID, loadProfile, renderGoogleButton, saveProfile, type Profile } from '../lib/auth';
 import Icon from './Icon.vue';
+import ConfirmDialog from './ConfirmDialog.vue';
 
 const router = useRouter();
 const open = ref(false);
@@ -20,10 +22,17 @@ const theme = ref<ThemeName>(currentTheme());
 const fingerprintSupported = ref(false);
 const fingerprintOn = ref(hasBiometric());
 const busy = ref(false);
+const dataMode = ref<DataMode>(loadDataMode());
+const pendingMode = ref<DataMode | null>(null);
 
 const THEMES: { code: ThemeName; label: () => string }[] = [
   { code: 'rose', label: () => t('settings.themeLight') },
   { code: 'noir', label: () => t('settings.themeDark') },
+];
+
+const DATA_MODES: { code: DataMode; label: () => string }[] = [
+  { code: 'demo', label: () => t('settings.dataMode.demo') },
+  { code: 'empty', label: () => t('settings.dataMode.empty') },
 ];
 
 const initials = computed(() =>
@@ -37,7 +46,22 @@ function setTheme(name: ThemeName) {
 
 function chooseLang(code: Lang) {
   setLang(code);
-  reseedDemo();
+  // Demo texts are rebuilt in the new language. The empty base is left alone.
+  if (dataMode.value === 'demo') void resetData('demo');
+}
+
+function askDataMode(mode: DataMode) {
+  if (mode !== dataMode.value) pendingMode.value = mode;
+}
+
+async function confirmDataMode() {
+  const mode = pendingMode.value;
+  pendingMode.value = null;
+  if (!mode) return;
+  await switchDataMode(mode);
+  dataMode.value = mode;
+  open.value = false;
+  showToast(t('settings.dataMode.done'));
 }
 
 async function renderSignIn() {
@@ -152,6 +176,22 @@ onBeforeUnmount(() => {
       </section>
 
       <section class="settings__section">
+        <h3 class="settings__title">{{ t('settings.dataMode.title') }}</h3>
+        <div class="segmented" role="group" :aria-label="t('settings.dataMode.title')">
+          <button
+            v-for="m in DATA_MODES"
+            :key="m.code"
+            type="button"
+            :class="{ 'is-active': dataMode === m.code }"
+            :aria-pressed="dataMode === m.code"
+            @click="askDataMode(m.code)"
+          >
+            {{ m.label() }}
+          </button>
+        </div>
+      </section>
+
+      <section class="settings__section">
         <h3 class="settings__title">{{ t('settings.account') }}</h3>
         <div v-if="profile" class="profile">
           <img v-if="profile.picture" class="profile__photo" :src="profile.picture" alt="" referrerpolicy="no-referrer" />
@@ -192,5 +232,15 @@ onBeforeUnmount(() => {
         <p v-if="!fingerprintSupported" class="muted settings__note">{{ t('settings.fingerprintUnavailable') }}</p>
       </section>
     </div>
+
+    <ConfirmDialog
+      :open="pendingMode !== null"
+      :title="t('settings.dataMode.confirmTitle')"
+      :message="t('settings.dataMode.confirmMessage')"
+      :confirm-label="t('settings.dataMode.confirm')"
+      danger
+      @confirm="confirmDataMode"
+      @cancel="pendingMode = null"
+    />
   </div>
 </template>

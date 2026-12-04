@@ -1,10 +1,12 @@
-import { createDemoData } from '../data/demo';
+import { createDemoData, createEmptyData } from '../data/demo';
 import { locale } from '../i18n';
 import { mockRepository } from '../repositories';
 import { reactive } from 'vue';
 import type { Appointment, Client, Service } from '../lib/types';
 import { repository } from '../repositories';
 import { applyQuickAction, type QuickAction } from '../lib/quickActions';
+import { type DataMode, saveDataMode } from '../lib/dataMode';
+import { clearPersisted } from '../lib/persist';
 import { showToast } from './toast';
 import { t } from '../i18n';
 
@@ -90,8 +92,15 @@ export async function quickAction(a: Appointment, action: QuickAction): Promise<
   }
 }
 
-/** Rebuild the demo data in the current language (called when the language changes). */
-export async function reseedDemo(): Promise<void> {
-  mockRepository.reseed(createDemoData(new Date(), locale.value));
+/** Replace all data with the demo set or an empty base. Demo data uses the current language. */
+export async function resetData(mode: DataMode): Promise<void> {
+  mockRepository.reseed(mode === 'empty' ? createEmptyData() : createDemoData(new Date(), locale.value));
   await loadAll(true);
+}
+
+/** Switch between demo data and an empty base. Replaces what is stored in the browser. */
+export async function switchDataMode(mode: DataMode): Promise<void> {
+  saveDataMode(mode);
+  if (mode === 'demo') clearPersisted();
+  await resetData(mode);
 }
