@@ -125,6 +125,11 @@ export interface DemoData {
   appointments: Appointment[];
 }
 
+/** Clean base: no clients, services or appointments. */
+export function createEmptyData(): DemoData {
+  return { clients: [], services: [], appointments: [] };
+}
+
 export function createDemoData(now: Date = new Date(), lang: Lang = 'en'): DemoData {
   const svc = localizedServices(lang);
   const cls = localizedClients(lang);

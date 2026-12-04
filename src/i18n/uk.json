@@ -61,7 +61,16 @@
     "fingerprintOff": "Вимк.",
     "fingerprintUnavailable": "На цьому пристрої немає сканера відбитка або він не налаштований",
     "fingerprintFailed": "Не вдалося налаштувати відбиток",
-    "pinChanged": "Введіть новий PIN-код"
+    "pinChanged": "Введіть новий PIN-код",
+    "dataMode": {
+      "title": "Дані",
+      "demo": "Демо-дані",
+      "empty": "Порожня база",
+      "confirmTitle": "Замінити дані?",
+      "confirmMessage": "Поточні дані буде замінено. Скасувати не можна.",
+      "confirm": "Замінити",
+      "done": "Дані замінено"
+    }
   },
   "lock": {
     "setupTitle": "Створіть PIN-код",

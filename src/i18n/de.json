@@ -61,7 +61,16 @@
     "fingerprintOff": "Aus",
     "fingerprintUnavailable": "Dieses Gerät hat keinen Fingerabdrucksensor oder er ist nicht eingerichtet",
     "fingerprintFailed": "Fingerabdruck konnte nicht eingerichtet werden",
-    "pinChanged": "Neue PIN eingeben"
+    "pinChanged": "Neue PIN eingeben",
+    "dataMode": {
+      "title": "Daten",
+      "demo": "Demodaten",
+      "empty": "Leere Datenbank",
+      "confirmTitle": "Daten ersetzen?",
+      "confirmMessage": "Die aktuellen Daten werden ersetzt. Das kann nicht rückgängig gemacht werden.",
+      "confirm": "Ersetzen",
+      "done": "Daten ersetzt"
+    }
   },
   "lock": {
     "setupTitle": "PIN erstellen",
